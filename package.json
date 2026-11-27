@@ -3,8 +3,27 @@
   "version": "1.0.0",
   "description": "AI-powered email-to-voice-call and Telegram voice briefing assistant",
   "main": "server/server.js",
+  "engines": {
+    "node": "22.x"
+  },
   "scripts": {
-    "postinstall": "npm install --prefix server",
     "start": "node server/server.js"
+  },
+  "dependencies": {
+    "@google/genai": "^3.6.1",
+    "bcryptjs": "^2.4.3",
+    "better-sqlite3": "^11.8.1",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "form-data": "^4.0.6",
+    "google-tts-api": "^2.0.2",
+    "googleapis": "^144.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "node-cron": "^4.6.0",
+    "node-edge-tts": "^1.2.12",
+    "node-telegram-bot-api": "^2.5.0",
+    "twilio": "^5.4.1"
   }
 }

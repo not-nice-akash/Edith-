@@ -66,7 +66,7 @@ app.get('*', (req, res) => {
   res.sendFile(path.join(frontendRoot, 'index.html'));
 });
 
-if (require.main === module) {
+if (require.main === module && process.env.VERCEL !== '1') {
   app.listen(PORT, () => {
     console.log(`EDITH Mail Bot server running at http://localhost:${PORT}`);
     initTelegramBot();

@@ -1,12 +1,20 @@
 /* ==========================================================================
-   SQLite Database Initialization (Node.js built-in node:sqlite)
+   SQLite Database Initialization (node:sqlite with better-sqlite3 fallback)
    ========================================================================== */
 
 const path = require('path');
-const { DatabaseSync } = require('node:sqlite');
 
-const dbPath = path.join(__dirname, 'edith.db');
-const db = new DatabaseSync(dbPath);
+let DatabaseCtor;
+try {
+  ({ DatabaseSync: DatabaseCtor } = require('node:sqlite'));
+} catch (err) {
+  DatabaseCtor = require('better-sqlite3');
+}
+
+const dbPath = process.env.VERCEL
+  ? '/tmp/edith.db'
+  : path.join(__dirname, 'edith.db');
+const db = new DatabaseCtor(dbPath);
 
 db.exec(`
   PRAGMA journal_mode = WAL;
